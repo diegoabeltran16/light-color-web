@@ -12,7 +12,7 @@
 <body class="lc-services-page lc-service-detail-page">
   <a class="lc-services-skip-link" href="#content">Ir al contenido</a>
   <!-- lc:include header -->
-  <main id="content" class="lc-service-detail" data-service-detail data-service-id="{{DETAIL_ID}}" data-base-path="{{base}}">
+  <main id="content" class="lc-service-detail" data-service-detail data-service-id="{{DETAIL_ID}}" data-service-category="{{DETAIL_CATEGORY}}" data-service-data="{{base}}assets/services/services.json" data-base-path="{{base}}">
     <a class="lc-service-detail__back" href="{{base}}servicios/" aria-label="Regresar al catálogo de Servicios">← Volver a Servicios</a>
     <article>
       <section class="lc-service-detail__hero" aria-labelledby="service-title">
@@ -30,7 +30,10 @@
         </div>
       </section>
     </article>
-    {{DETAIL_RELATED}}
+    <section class="lc-service-related" aria-labelledby="related-title">
+      <h2 id="related-title">También te puede interesar</h2>
+      <div class="lc-catalog__grid lc-services__grid" data-service-related></div>
+    </section>
   </main>
   <!-- lc:include footer -->
   <!-- lc:include whatsapp -->

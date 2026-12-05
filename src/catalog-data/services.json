@@ -1,26 +1,633 @@
 [
-  {"id":"corte-de-cabello","name":"Corte de cabello","category":"Cabello","variants":["Hombres y mujeres"],"listed":true,"detailStatus":"ready","description":["Ofrecemos cortes de cabello para todas las edades: niñas, niños, jóvenes, mujeres y hombres.","Ya sea para mantener tu estilo habitual o probar un cambio de look, buscamos que el corte se ajuste a tus gustos y preferencias.","¿Tienes un corte en mente?","Cuéntanos por WhatsApp y consulta los detalles del servicio."],"cover":"assets/services/corte-de-cabello/portada_catalogo.png","gallery":["assets/services/corte-de-cabello/1.png","assets/services/corte-de-cabello/2.png","assets/services/corte-de-cabello/3.png","assets/services/corte-de-cabello/4.png","assets/services/corte-de-cabello/5.png","assets/services/corte-de-cabello/6.png"],"imageAlt":"Ilustración de referencia para el servicio de corte de cabello","detailPath":"servicios/corte-de-cabello/","whatsappMessage":"Hola, Light Color. Vi el servicio de corte de cabello en su página web y quisiera conocer más detalles."},
-  {"id":"coloracion-con-tinte","name":"Coloración con tinte","category":"Cabello","variants":["Aplicación de tinte","Tinte para hombre"],"listed":true,"detailStatus":"ready","description":["Ofrecemos servicios de coloración con tinte para hombres y mujeres de diferentes edades.","Ya sea para mantener tu color habitual, renovar tu apariencia o probar un tono diferente, buscamos que la coloración se ajuste a tus gustos, preferencias y características de tu cabello.","¿Tienes un color en mente? Cuéntanos por WhatsApp y consulta las opciones y condiciones del servicio."],"cover":"assets/services/coloracion-con-tinte/portada_catalogo.png","gallery":["assets/services/coloracion-con-tinte/1.png","assets/services/coloracion-con-tinte/2.png","assets/services/coloracion-con-tinte/3.png","assets/services/coloracion-con-tinte/4.png"],"imageAlt":"Ilustración de referencia para el servicio de coloración con tinte","detailPath":"servicios/coloracion-con-tinte/","whatsappMessage":"Hola, Light Color. Vi el servicio de coloración con tinte en su página web y quisiera consultar las opciones disponibles."},
-  {"id":"henna-capilar","name":"Henna capilar","category":"Cabello","variants":[],"listed":true,"detailStatus":"ready","description":["Conoce el servicio de henna capilar. Consulta por WhatsApp sus detalles y condiciones antes de elegirlo."],"editorialNote":"Descripción ampliada pendiente de validación editorial.","cover":"assets/services/henna-capilar/portada_catalogo.png","gallery":["assets/services/henna-capilar/1.png","assets/services/henna-capilar/2.png","assets/services/henna-capilar/3.png","assets/services/henna-capilar/4.png"],"imageAlt":"Ilustración de referencia para el servicio de henna capilar","detailPath":"servicios/henna-capilar/","whatsappMessage":"Hola, Light Color. Vi el servicio de henna capilar en su página web y quisiera conocer más detalles."},
-  {"id":"mechas-iluminaciones-balayage","name":"Mechas, iluminaciones y balayage","category":"Cabello","variants":["Mechas","Iluminaciones","Balayage"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"cepillado-blower","name":"Cepillado (Blower)","category":"Cabello","variants":[],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"lavado-de-cabello","name":"Lavado de cabello","category":"Cabello","variants":["Lavado con shampoo"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"tratamientos-capilares","name":"Tratamientos capilares","category":"Cabello","variants":["Repolarización","Tratamiento capilar"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"peinados","name":"Peinados","category":"Cabello","variants":["Niñas, jóvenes y adultas","Peinados con kanekalon"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"arreglo-de-barba","name":"Arreglo de barba","category":"Rostro","variants":[],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"depilacion-de-cejas","name":"Depilación de cejas","category":"Rostro","variants":["Cera","Hilo"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"cejas-con-henna","name":"Cejas con henna","category":"Rostro","variants":[],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"depilacion-de-bigote","name":"Depilación de bigote","category":"Rostro","variants":["Cera","Hilo"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"depilacion-facial","name":"Depilación facial","category":"Rostro","variants":["Cera","Hilo"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"maquillaje","name":"Maquillaje","category":"Rostro","variants":["Artístico","Clásico","Ejecutivo","Social","De novia"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"pestanas-pelo-a-pelo","name":"Pestañas pelo a pelo","category":"Rostro","variants":["Según diseño y técnica"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"cuidado-de-manos-y-pies","name":"Cuidado de manos y pies","category":"Uñas","variants":["Manos o pies con polish o esmalte"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"manicure","name":"Manicure","category":"Uñas","variants":["Tradicional","Secado rápido","Semipermanente"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"pedicure","name":"Pedicure","category":"Uñas","variants":["Tradicional","Secado rápido","Semipermanente"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"unas-acrilicas","name":"Uñas acrílicas","category":"Uñas","variants":["Tips o moldes","Opciones de largo y diseño"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"unas-polygel","name":"Uñas polygel","category":"Uñas","variants":["Tips o moldes","Opciones de largo y diseño"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"retiro-esmalte-semipermanente","name":"Retiro de esmalte semipermanente","category":"Uñas","variants":["Aplicado por otro profesional"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"depilacion-de-axilas","name":"Depilación de axilas","category":"Piel","variants":[],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"depilacion-de-bikini","name":"Depilación de bikini","category":"Piel","variants":[],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null},
-  {"id":"depilacion-de-piernas","name":"Depilación de piernas","category":"Piel","variants":["Media pierna","Pierna completa"],"listed":true,"detailStatus":"pending","description":[],"cover":null,"gallery":[],"imageAlt":"","detailPath":null}
+  {
+    "id": "corte-de-cabello",
+    "name": "Corte de cabello",
+    "category": "Cabello",
+    "variants": [
+      "Hombres y mujeres"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos cortes de cabello para todas las edades: niñas, niños, jóvenes, mujeres y hombres.",
+      "Ya sea para mantener tu estilo habitual o probar un cambio de look, buscamos que el corte se ajuste a tus gustos y preferencias.",
+      "¿Tienes un corte en mente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/corte-de-cabello/portada_catalogo.png",
+    "gallery": [
+      "assets/services/corte-de-cabello/1.png",
+      "assets/services/corte-de-cabello/2.png",
+      "assets/services/corte-de-cabello/3.png",
+      "assets/services/corte-de-cabello/4.png",
+      "assets/services/corte-de-cabello/5.png",
+      "assets/services/corte-de-cabello/6.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de corte de cabello",
+    "detailPath": "servicios/corte-de-cabello/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de corte de cabello en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "coloracion-con-tinte",
+    "name": "Coloración con tinte",
+    "category": "Cabello",
+    "variants": [
+      "Aplicación de tinte",
+      "Tinte para hombre"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de coloración con tinte para hombres y mujeres de diferentes edades.",
+      "Ya sea para mantener tu color habitual, renovar tu apariencia o probar un tono diferente, buscamos que la coloración se ajuste a tus gustos, preferencias y características de tu cabello.",
+      "¿Tienes un color en mente? Cuéntanos por WhatsApp y consulta las opciones y condiciones del servicio."
+    ],
+    "cover": "assets/services/coloracion-con-tinte/portada_catalogo.png",
+    "gallery": [
+      "assets/services/coloracion-con-tinte/1.png",
+      "assets/services/coloracion-con-tinte/2.png",
+      "assets/services/coloracion-con-tinte/3.png",
+      "assets/services/coloracion-con-tinte/4.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de coloración con tinte",
+    "detailPath": "servicios/coloracion-con-tinte/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de coloración con tinte en su página web y quisiera consultar las opciones disponibles."
+  },
+  {
+    "id": "henna-capilar",
+    "name": "Henna capilar",
+    "category": "Cabello",
+    "variants": [],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Conoce el servicio de henna capilar. Consulta por WhatsApp sus detalles y condiciones antes de elegirlo."
+    ],
+    "editorialNote": "Descripción ampliada pendiente de validación editorial.",
+    "cover": "assets/services/henna-capilar/portada_catalogo.png",
+    "gallery": [
+      "assets/services/henna-capilar/1.png",
+      "assets/services/henna-capilar/2.png",
+      "assets/services/henna-capilar/3.png",
+      "assets/services/henna-capilar/4.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de henna capilar",
+    "detailPath": "servicios/henna-capilar/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de henna capilar en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "mechas-iluminaciones-balayage",
+    "name": "Mechas, iluminaciones y balayage",
+    "category": "Cabello",
+    "variants": [
+      "Mechas",
+      "Iluminaciones",
+      "Balayage"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de mechas, iluminaciones y balayage para quienes desean aportar luz, contraste o nuevas tonalidades a su cabello.",
+      "Ya sea que busques un cambio sutil o un resultado más llamativo, buscamos que el color se adapte a tu estilo, gustos y preferencias, teniendo en cuenta las características de tu cabello.",
+      "¿Tienes un color o estilo en mente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/mechas-iluminaciones-balayage/portada_catalogo.png",
+    "gallery": [
+      "assets/services/mechas-iluminaciones-balayage/1.png",
+      "assets/services/mechas-iluminaciones-balayage/2.png",
+      "assets/services/mechas-iluminaciones-balayage/3.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de mechas, iluminaciones y balayage",
+    "detailPath": "servicios/mechas-iluminaciones-balayage/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de mechas, iluminaciones y balayage en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "cepillado-blower",
+    "name": "Cepillado (Blower)",
+    "category": "Cabello",
+    "variants": [],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de cepillado (blower) para quienes desean darle forma, movimiento y un acabado más pulido a su cabello.",
+      "Ya sea que busques un estilo liso, con volumen o con movimiento en las puntas, buscamos que el peinado se adapte a tus gustos y preferencias, teniendo en cuenta las características de tu cabello.",
+      "El servicio y su precio pueden variar según el largo, el volumen y el tipo de cabello.",
+      "¿Tienes un peinado en mente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/cepillado-blower/portada_catalogo.png",
+    "gallery": [
+      "assets/services/cepillado-blower/1.png",
+      "assets/services/cepillado-blower/2.png",
+      "assets/services/cepillado-blower/3.png",
+      "assets/services/cepillado-blower/4.png",
+      "assets/services/cepillado-blower/5.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de cepillado (blower)",
+    "detailPath": "servicios/cepillado-blower/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de cepillado (blower) en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "lavado-de-cabello",
+    "name": "Lavado de cabello",
+    "category": "Cabello",
+    "variants": [
+      "Lavado con shampoo"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de lavado de cabello para quienes desean mantener su cabello limpio, fresco y cuidado.",
+      "Ya sea que busques un lavado habitual, preparar tu cabello para un peinado o complementar otro servicio capilar, buscamos que el procedimiento se adapte a tus necesidades y preferencias, teniendo en cuenta las características de tu cabello y cuero cabelludo.",
+      "El servicio y su precio pueden variar según el largo, el volumen y el tipo de cabello, así como los productos y cuidados adicionales que se requieran.",
+      "¿Deseas lavar tu cabello o complementar otro servicio?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/lavado-de-cabello/portada_catalogo.png",
+    "gallery": [
+      "assets/services/lavado-de-cabello/1.png",
+      "assets/services/lavado-de-cabello/2.png",
+      "assets/services/lavado-de-cabello/3.png",
+      "assets/services/lavado-de-cabello/4.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de lavado de cabello",
+    "detailPath": "servicios/lavado-de-cabello/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de lavado de cabello en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "tratamientos-capilares",
+    "name": "Tratamientos capilares",
+    "category": "Cabello",
+    "variants": [
+      "Repolarización",
+      "Tratamiento capilar"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos tratamientos capilares para quienes desean dedicar un momento al cuidado de su cabello y cuero cabelludo, mediante masajes capilares, mascarillas para el cuidado del color, tratamientos de nutrición, hidratación y otras opciones.",
+      "Ya sea que busques mantener la apariencia de tu color, mejorar la suavidad de tu cabello o complementar tu rutina de cuidado capilar, buscamos que el tratamiento se adapte a tus gustos y necesidades, teniendo en cuenta las características y el estado de tu cabello y cuero cabelludo.",
+      "El servicio y su precio pueden variar según el tipo de tratamiento, los productos utilizados, el largo, el volumen y las características del cabello.",
+      "¿Qué tipo de cuidado buscas para tu cabello?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/tratamientos-capilares/portada_catalogo.png",
+    "gallery": [
+      "assets/services/tratamientos-capilares/1.png",
+      "assets/services/tratamientos-capilares/2.png",
+      "assets/services/tratamientos-capilares/3.png",
+      "assets/services/tratamientos-capilares/4.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de tratamientos capilares",
+    "detailPath": "servicios/tratamientos-capilares/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de tratamientos capilares en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "peinados",
+    "name": "Peinados",
+    "category": "Cabello",
+    "variants": [
+      "Niñas, jóvenes y adultas",
+      "Peinados con kanekalon"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de peinados para mujeres y hombres que desean darle forma, estilo y un toque especial a su cabello.",
+      "Ya sea que busques un peinado casual para el día a día, un estilo elegante para una ocasión especial o una propuesta más creativa, buscamos que el resultado se adapte a tus gustos y preferencias, teniendo en cuenta el largo, el volumen y el tipo de cabello.",
+      "El servicio y su precio pueden variar según la longitud del cabello, la complejidad del peinado, las técnicas y los accesorios utilizados.",
+      "¿Tienes un peinado o una ocasión especial en mente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/peinados/portada_catalogo.png",
+    "gallery": [
+      "assets/services/peinados/1.png",
+      "assets/services/peinados/2.png",
+      "assets/services/peinados/3.png",
+      "assets/services/peinados/4.png",
+      "assets/services/peinados/5.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de peinados",
+    "detailPath": "servicios/peinados/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de peinados en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "arreglo-de-barba",
+    "name": "Arreglo de barba",
+    "category": "Rostro",
+    "variants": [],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de arreglo de barba para quienes desean mantener, definir o renovar su estilo, cuidando la apariencia y forma del vello facial.",
+      "Ya sea que busques un recorte sencillo, definir los contornos o darle una nueva forma a tu barba, buscamos que el resultado se adapte a tus gustos y preferencias, teniendo en cuenta las características de tu rostro, la longitud y la distribución del vello.",
+      "El servicio y su precio pueden variar según el largo, la densidad de la barba y el tipo de arreglo que deseas realizar.",
+      "¿Tienes un estilo de barba en mente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/arreglo-de-barba/portada_catalogo.png",
+    "gallery": [
+      "assets/services/arreglo-de-barba/1.png",
+      "assets/services/arreglo-de-barba/2.png",
+      "assets/services/arreglo-de-barba/3.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de arreglo de barba",
+    "detailPath": "servicios/arreglo-de-barba/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de arreglo de barba en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "depilacion-de-cejas",
+    "name": "Depilación de cejas",
+    "category": "Rostro",
+    "variants": [
+      "Cera",
+      "Hilo"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de depilación de cejas para quienes desean definir su forma, retirar el vello sobrante y resaltar la expresión natural de su mirada.",
+      "Ya sea que busques mantener la forma habitual de tus cejas o darles un nuevo estilo, buscamos que el resultado se adapte a tus gustos y preferencias, teniendo en cuenta las características de tu rostro, la distribución del vello y la sensibilidad de tu piel.",
+      "El servicio y su precio pueden variar según la técnica utilizada y las características de tus cejas.",
+      "¿Tienes una forma o estilo en mente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/depilacion-de-cejas/portada_catalogo.png",
+    "gallery": [
+      "assets/services/depilacion-de-cejas/1.png",
+      "assets/services/depilacion-de-cejas/2.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de depilación de cejas",
+    "detailPath": "servicios/depilacion-de-cejas/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de depilación de cejas en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "coloracion-cejas",
+    "name": "Coloración de cejas",
+    "category": "Rostro",
+    "variants": [
+      "Henna"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de coloración de cejas para quienes desean definir, resaltar o modificar su tonalidad natural.",
+      "Ya sea que busques un resultado sutil o un cambio más visible, buscamos que el color se adapte a tus gustos y preferencias, teniendo en cuenta el tono natural de tus cejas y las características de tu rostro.",
+      "El resultado puede variar según el tipo de vello, su color natural y el producto utilizado. Entre las técnicas disponibles se encuentra la coloración con henna.",
+      "¿Tienes un tono en mente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/coloracion-cejas/portada_catalogo.png",
+    "gallery": [
+      "assets/services/coloracion-cejas/1.png",
+      "assets/services/coloracion-cejas/2.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de coloración de cejas",
+    "detailPath": "servicios/coloracion-cejas/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de coloración de cejas en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "depilacion-de-bigote",
+    "name": "Depilación de bigote",
+    "category": "Rostro",
+    "variants": [
+      "Cera",
+      "Hilo"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de depilación de bigote (bozo) para quienes desean retirar el vello de la zona del labio superior y conseguir una apariencia más suave y uniforme.",
+      "Ya sea que busques retirar el vello fino o más visible, buscamos que el procedimiento se adapte a tus gustos y preferencias, teniendo en cuenta las características y la sensibilidad de tu piel.",
+      "El servicio y su precio pueden variar según la cantidad de vello, la técnica utilizada y las características de la zona que deseas depilar.",
+      "¿Deseas retirar el vello de tu labio superior?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/depilacion-de-bigote/portada_catalogo.png",
+    "gallery": [
+      "assets/services/depilacion-de-bigote/1.png",
+      "assets/services/depilacion-de-bigote/2.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de depilación de bigote",
+    "detailPath": "servicios/depilacion-de-bigote/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de depilación de bigote en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "depilacion-facial",
+    "name": "Depilación facial",
+    "category": "Rostro",
+    "variants": [
+      "Cera",
+      "Hilo"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de depilación facial para quienes desean retirar el vello de diferentes zonas del rostro, como el bozo, las cejas, el mentón y otras áreas.",
+      "Ya sea que busques definir el contorno de tus cejas o retirar el vello facial, buscamos que el procedimiento se adapte a tus gustos y preferencias, teniendo en cuenta las características de tu piel y la zona que deseas depilar.",
+      "El servicio y su precio pueden variar según la zona, la cantidad de vello y la técnica utilizada. La elección del procedimiento también dependerá de la sensibilidad y el estado de tu piel.",
+      "¿Qué zona de tu rostro deseas depilar?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/depilacion-facial/portada_catalogo.png",
+    "gallery": [
+      "assets/services/depilacion-facial/1.png",
+      "assets/services/depilacion-facial/2.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de depilación facial",
+    "detailPath": "servicios/depilacion-facial/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de depilación facial en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "maquillaje",
+    "name": "Maquillaje",
+    "category": "Rostro",
+    "variants": [
+      "Artístico",
+      "Clásico",
+      "Ejecutivo",
+      "Social",
+      "De novia"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de maquillaje para diferentes ocasiones y estilos, desde maquillajes casuales y formales hasta propuestas artísticas y para bodas.",
+      "Ya sea que busques un acabado natural para el día a día, un estilo elegante para una ocasión especial o una propuesta creativa y llena de color, buscamos que el maquillaje se adapte a tus gustos y preferencias, teniendo en cuenta las características de tu rostro y el resultado que deseas.",
+      "El servicio y su precio pueden variar según el tipo de maquillaje, su complejidad, los productos utilizados y las características de la ocasión.",
+      "¿Tienes un estilo o una ocasión especial en mente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/maquillaje/portada_catalogo.png",
+    "gallery": [
+      "assets/services/maquillaje/1.png",
+      "assets/services/maquillaje/2.png",
+      "assets/services/maquillaje/3.png",
+      "assets/services/maquillaje/4.png",
+      "assets/services/maquillaje/5.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de maquillaje",
+    "detailPath": "servicios/maquillaje/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de maquillaje en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "pestanas-pelo-a-pelo",
+    "name": "Pestañas pelo a pelo",
+    "category": "Rostro",
+    "variants": [
+      "Según diseño y técnica"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de extensiones de pestañas pelo a pelo para quienes desean resaltar su mirada, aportando longitud, definición y volumen a sus pestañas.",
+      "Ya sea que busques un efecto natural o una mirada más expresiva, buscamos que el resultado se adapte a tus gustos y preferencias, teniendo en cuenta las características de tus pestañas naturales y la forma de tus ojos.",
+      "El servicio y su precio pueden variar según el estilo, la longitud y la cantidad de extensiones aplicadas.",
+      "¿Tienes un estilo de pestañas en mente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/pestañas-pelo-a-pelo/portada_catalogo.png",
+    "gallery": [
+      "assets/services/pestañas-pelo-a-pelo/1.png",
+      "assets/services/pestañas-pelo-a-pelo/2.png",
+      "assets/services/pestañas-pelo-a-pelo/3.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de pestañas pelo a pelo",
+    "detailPath": "servicios/pestanas-pelo-a-pelo/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de pestañas pelo a pelo en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "cuidado-de-manos-y-pies",
+    "name": "Cuidado de manos y pies",
+    "category": "Uñas",
+    "variants": [
+      "Manos o pies con polish o esmalte"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de cuidado de manos y pies para quienes desean mantener una apariencia agradable y dedicar un momento de atención y bienestar a estas zonas del cuerpo.",
+      "Ya sea que busques mejorar la apariencia de tu piel, suavizar las zonas resecas o complementar el cuidado habitual de tus manos y pies, buscamos que el procedimiento se adapte a tus gustos y necesidades, teniendo en cuenta las características y el estado de tu piel y tus uñas.",
+      "El servicio y su precio pueden variar según los cuidados requeridos, los productos utilizados y las características del procedimiento.",
+      "¿Qué cuidados te gustaría brindarles a tus manos y pies?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/cuidado-de-manos-y-pies/portada_catalogo.png",
+    "gallery": [
+      "assets/services/cuidado-de-manos-y-pies/1.png",
+      "assets/services/cuidado-de-manos-y-pies/2.png",
+      "assets/services/cuidado-de-manos-y-pies/3.png",
+      "assets/services/cuidado-de-manos-y-pies/4.png",
+      "assets/services/cuidado-de-manos-y-pies/5.png",
+      "assets/services/cuidado-de-manos-y-pies/6.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de cuidado de manos y pies",
+    "detailPath": "servicios/cuidado-de-manos-y-pies/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de cuidado de manos y pies en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "manicure",
+    "name": "Manicure",
+    "category": "Uñas",
+    "variants": [
+      "Tradicional",
+      "Secado rápido",
+      "Semipermanente"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de manicure para quienes desean cuidar, arreglar y dar una apariencia agradable a las uñas de sus manos.",
+      "Ya sea que busques un acabado natural, un color clásico o un diseño más elaborado, buscamos que el resultado se adapte a tus gustos y preferencias, teniendo en cuenta las características y el estado de tus uñas.",
+      "El servicio y su precio pueden variar según el tipo de esmaltado, el diseño elegido y los cuidados adicionales que se requieran.",
+      "¿Tienes un color o diseño en mente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/manicure/portada_catalogo.png",
+    "gallery": [
+      "assets/services/manicure/1.png",
+      "assets/services/manicure/2.png",
+      "assets/services/manicure/3.png",
+      "assets/services/manicure/4.png",
+      "assets/services/manicure/5.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de manicure",
+    "detailPath": "servicios/manicure/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de manicure en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "pedicure",
+    "name": "Pedicure",
+    "category": "Uñas",
+    "variants": [
+      "Tradicional",
+      "Secado rápido",
+      "Semipermanente"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de pedicure para quienes desean cuidar, arreglar y dar una apariencia agradable a las uñas de sus pies.",
+      "Ya sea que busques un acabado natural, un color clásico o un diseño más elaborado, buscamos que el resultado se adapte a tus gustos y preferencias, teniendo en cuenta las características y el estado de tus uñas.",
+      "El servicio y su precio pueden variar según el tipo de esmaltado, el diseño elegido y los cuidados adicionales que se requieran.",
+      "¿Tienes un color o estilo en mente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/pedicure/portada_catalogo.png",
+    "gallery": [
+      "assets/services/pedicure/1.png",
+      "assets/services/pedicure/2.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de pedicure",
+    "detailPath": "servicios/pedicure/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de pedicure en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "unas-acrilicas",
+    "name": "Uñas acrílicas",
+    "category": "Uñas",
+    "variants": [
+      "Tips o moldes",
+      "Opciones de largo y diseño"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de uñas acrílicas para quienes desean darles mayor longitud, forma y estructura a sus uñas.",
+      "Ya sea que busques un acabado natural, un estilo clásico o un diseño más elaborado, buscamos que el resultado se adapte a tus gustos y preferencias, teniendo en cuenta las características y el estado de tus uñas naturales.",
+      "El servicio y su precio pueden variar según la longitud, la forma y el diseño elegido.",
+      "¿Tienes un estilo o diseño en mente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/uñas-acrilicas/portada_catalogo.png",
+    "gallery": [
+      "assets/services/uñas-acrilicas/1.png",
+      "assets/services/uñas-acrilicas/2.png",
+      "assets/services/uñas-acrilicas/3.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de uñas acrílicas",
+    "detailPath": "servicios/unas-acrilicas/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de uñas acrílicas en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "unas-polygel",
+    "name": "Uñas polygel",
+    "category": "Uñas",
+    "variants": [
+      "Tips o moldes",
+      "Opciones de largo y diseño"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de uñas en polygel para quienes desean darles mayor longitud, forma y estructura a sus uñas.",
+      "Ya sea que busques un acabado natural, una forma específica o un diseño más elaborado, buscamos que el resultado se adapte a tus gustos y preferencias, teniendo en cuenta las características y el estado de tus uñas naturales.",
+      "El servicio y su precio pueden variar según la longitud, la forma y el diseño elegido.",
+      "¿Tienes un estilo o diseño en mente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/uñas-polygel/portada_catalogo.png",
+    "gallery": [
+      "assets/services/uñas-polygel/1.png",
+      "assets/services/uñas-polygel/2.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de uñas polygel",
+    "detailPath": "servicios/unas-polygel/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de uñas polygel en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "retiro-esmalte-semipermanente",
+    "name": "Retiro de esmalte semipermanente",
+    "category": "Uñas",
+    "variants": [
+      "Aplicado por otro profesional"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos el servicio de retiro de esmalte semipermanente para quienes desean retirar el producto de sus uñas, ya sea para renovar su manicura o volver a lucir sus uñas naturales.",
+      "Buscamos realizar el procedimiento con cuidado, utilizando técnicas adecuadas según el estado de las uñas y las características del producto aplicado.",
+      "El servicio y su precio pueden variar según el estado del esmalte y si se requiere retirar otros productos adicionales.",
+      "¿Deseas retirar tu esmalte semipermanente?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/retiro-de-esmalete-semipermanente/portada_catalogo.png",
+    "gallery": [
+      "assets/services/retiro-de-esmalete-semipermanente/1.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de retiro de esmalte semipermanente",
+    "detailPath": "servicios/retiro-esmalte-semipermanente/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de retiro de esmalte semipermanente en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "depilacion-de-axilas",
+    "name": "Depilación de axilas",
+    "category": "Piel",
+    "variants": [],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de depilación de axilas para quienes desean retirar el vello de esta zona y disfrutar de una sensación de suavidad en su piel.",
+      "Ya sea que busques mantener tus axilas libres de vello o realizar una depilación ocasional, buscamos que el procedimiento se adapte a tus gustos y preferencias, teniendo en cuenta las características y la sensibilidad de tu piel.",
+      "El servicio y su precio pueden variar según la cantidad de vello, la técnica utilizada y las condiciones de la piel.",
+      "¿Deseas depilar tus axilas?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/depilacion-de-axilas/portada_catalogo.png",
+    "gallery": [
+      "assets/services/depilacion-de-axilas/1.png",
+      "assets/services/depilacion-de-axilas/2.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de depilación de axilas",
+    "detailPath": "servicios/depilacion-de-axilas/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de depilación de axilas en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "depilacion-de-bikini",
+    "name": "Depilación de bikini",
+    "category": "Piel",
+    "variants": [],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de depilación de bikini para quienes desean retirar el vello de la zona íntima, según sus gustos y preferencias.",
+      "Ya sea que busques una depilación de los bordes del bikini o un retiro más amplio del vello, buscamos que el procedimiento se adapte a tus necesidades, teniendo en cuenta las características y la sensibilidad de tu piel, así como tu comodidad y privacidad durante el servicio.",
+      "El servicio y su precio pueden variar según la zona que deseas depilar, la cantidad de vello y la técnica utilizada.",
+      "¿Qué tipo de depilación prefieres?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/depilacion-de-bikini/portada_catalogo.png",
+    "gallery": [
+      "assets/services/depilacion-de-bikini/1.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de depilación de bikini",
+    "detailPath": "servicios/depilacion-de-bikini/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de depilación de bikini en su página web y quisiera conocer más detalles."
+  },
+  {
+    "id": "depilacion-de-piernas",
+    "name": "Depilación de piernas",
+    "category": "Piel",
+    "variants": [
+      "Media pierna",
+      "Pierna completa"
+    ],
+    "listed": true,
+    "detailStatus": "ready",
+    "description": [
+      "Ofrecemos servicios de depilación de piernas para quienes desean retirar el vello y disfrutar de una sensación de suavidad en su piel.",
+      "Ya sea que busques depilar tus piernas completas o solo algunas zonas, buscamos que el procedimiento se adapte a tus gustos y preferencias, teniendo en cuenta las características y la sensibilidad de tu piel.",
+      "El servicio y su precio pueden variar según la zona que deseas depilar, la cantidad de vello y la técnica utilizada.",
+      "¿Deseas depilar tus piernas completas o una zona específica?",
+      "Cuéntanos por WhatsApp y consulta los detalles del servicio."
+    ],
+    "cover": "assets/services/depilacion-de-piernas/portada_catalogo.png",
+    "gallery": [
+      "assets/services/depilacion-de-piernas/1.png"
+    ],
+    "imageAlt": "Ilustración de referencia para el servicio de depilación de piernas",
+    "detailPath": "servicios/depilacion-de-piernas/",
+    "whatsappMessage": "Hola, Light Color. Vi el servicio de depilación de piernas en su página web y quisiera conocer más detalles."
+  }
 ]

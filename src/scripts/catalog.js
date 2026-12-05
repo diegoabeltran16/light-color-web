@@ -3,7 +3,13 @@
 
   var CATEGORIES = Object.freeze(['Cabello', 'Rostro', 'Uñas', 'Piel']);
   var CATEGORY_COUNTS = Object.freeze({ Cabello: 8, Rostro: 7, Uñas: 6, Piel: 3 });
-  var DETAIL_IDS = Object.freeze(['corte-de-cabello', 'coloracion-con-tinte', 'henna-capilar']);
+  var DETAIL_IDS = Object.freeze([
+    'corte-de-cabello', 'coloracion-con-tinte', 'henna-capilar', 'mechas-iluminaciones-balayage',
+    'cepillado-blower', 'lavado-de-cabello', 'tratamientos-capilares', 'peinados', 'arreglo-de-barba',
+    'depilacion-de-cejas', 'coloracion-cejas', 'depilacion-de-bigote', 'depilacion-facial', 'maquillaje', 'pestanas-pelo-a-pelo',
+    'cuidado-de-manos-y-pies', 'manicure', 'pedicure', 'unas-acrilicas', 'unas-polygel',
+    'retiro-esmalte-semipermanente', 'depilacion-de-axilas', 'depilacion-de-bikini', 'depilacion-de-piernas'
+  ]);
 
   function normalize(value) {
     return String(value == null ? '' : value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
@@ -17,7 +23,7 @@
   }
 
   function isSafeAsset(path) {
-    return typeof path === 'string' && /^assets\/services\/[a-z0-9-]+\/[a-z0-9_-]+\.png$/.test(path) && !path.includes('..');
+    return typeof path === 'string' && /^assets\/services\/[a-z0-9áéíóúñ-]+\/[a-z0-9_-]+\.png$/.test(path) && !path.includes('..');
   }
 
   function validServices(records) {
@@ -176,6 +182,59 @@
     });
   }
 
+  function makeServiceCard(record, base) {
+    var card = document.createElement('article');
+    card.className = 'lc-catalog__card lc-services__card';
+    card.dataset.serviceId = record.id;
+    card.dataset.detailStatus = record.detailStatus;
+    var content = record.detailStatus === 'ready' ? document.createElement('a') : document.createElement('div');
+    content.className = 'lc-services__card-content';
+    if (record.detailStatus === 'ready') {
+      content.href = base + record.detailPath;
+      content.setAttribute('aria-label', 'Conocer el servicio: ' + record.name);
+    }
+    var media = document.createElement('div');
+    media.className = 'lc-catalog__card-media lc-services__card-media';
+    if (record.cover) {
+      var image = document.createElement('img');
+      image.src = base + record.cover;
+      image.alt = '';
+      image.width = 1254;
+      image.height = 1254;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.addEventListener('error', function () { media.textContent = 'Imagen no disponible'; }, { once: true });
+      media.append(image);
+    } else {
+      var placeholder = document.createElement('span');
+      placeholder.className = 'lc-services__placeholder';
+      placeholder.setAttribute('aria-hidden', 'true');
+      media.append(placeholder);
+    }
+    var body = document.createElement('div');
+    body.className = 'lc-catalog__card-body';
+    var label = document.createElement('p');
+    label.className = 'lc-catalog__category';
+    label.textContent = record.category;
+    var title = document.createElement('h2');
+    title.textContent = record.name;
+    body.append(label, title);
+    if (record.detailStatus === 'ready') {
+      var cta = document.createElement('span');
+      cta.className = 'lc-services__card-cta';
+      cta.textContent = 'Conocer el servicio';
+      body.append(cta);
+    } else {
+      var pending = document.createElement('p');
+      pending.className = 'lc-services__pending';
+      pending.textContent = 'Información en preparación';
+      body.append(pending);
+    }
+    content.append(media, body);
+    card.append(content);
+    return card;
+  }
+
   function initServiceCatalog(root) {
     var status = root.querySelector('[data-catalog-status]');
     var source = root.getAttribute('data-catalog-data');
@@ -203,65 +262,12 @@
         badge.textContent = String(category === 'all' ? services.length : (categoryCounts[category] || 0));
       });
 
-      function makeCard(record) {
-        var card = document.createElement('article');
-        card.className = 'lc-catalog__card lc-services__card';
-        card.dataset.serviceId = record.id;
-        card.dataset.detailStatus = record.detailStatus;
-        var content = record.detailStatus === 'ready' ? document.createElement('a') : document.createElement('div');
-        content.className = 'lc-services__card-content';
-        if (record.detailStatus === 'ready') {
-          content.href = base + record.detailPath;
-          content.setAttribute('aria-label', 'Conocer el servicio: ' + record.name);
-        }
-        var media = document.createElement('div');
-        media.className = 'lc-catalog__card-media lc-services__card-media';
-        if (record.cover) {
-          var image = document.createElement('img');
-          image.src = base + record.cover;
-          image.alt = '';
-          image.width = 1254;
-          image.height = 1254;
-          image.loading = 'lazy';
-          image.decoding = 'async';
-          image.addEventListener('error', function () { media.textContent = 'Imagen no disponible'; }, { once: true });
-          media.append(image);
-        } else {
-          var placeholder = document.createElement('span');
-          placeholder.className = 'lc-services__placeholder';
-          placeholder.setAttribute('aria-hidden', 'true');
-          media.append(placeholder);
-        }
-        var body = document.createElement('div');
-        body.className = 'lc-catalog__card-body';
-        var label = document.createElement('p');
-        label.className = 'lc-catalog__category';
-        label.textContent = record.category;
-        var title = document.createElement('h2');
-        title.textContent = record.name;
-        body.append(label, title);
-        if (record.detailStatus === 'ready') {
-          var cta = document.createElement('span');
-          cta.className = 'lc-services__card-cta';
-          cta.textContent = 'Conocer el servicio';
-          body.append(cta);
-        } else {
-          var pending = document.createElement('p');
-          pending.className = 'lc-services__pending';
-          pending.textContent = 'Información en preparación';
-          body.append(pending);
-        }
-        content.append(media, body);
-        card.append(content);
-        return card;
-      }
-
       function render() {
         var selected = radios.find(function (radio) { return radio.checked; });
         var category = selected && selected.value !== 'all' ? selected.value : '';
         var results = sortRecords(services.filter(function (record) { return matches(record, search.value, category); }), sort.value);
         grid.replaceChildren();
-        results.forEach(function (record) { grid.append(makeCard(record)); });
+        results.forEach(function (record) { grid.append(makeServiceCard(record, base)); });
         count.textContent = results.length + (results.length === 1 ? ' resultado' : ' resultados');
         status.textContent = 'Se muestran ' + results.length + ' de ' + services.length + ' servicios listados.';
         grid.hidden = results.length === 0;
@@ -315,12 +321,44 @@
     });
   }
 
+  function initRelatedServices(root) {
+    var container = root.querySelector('[data-service-related]');
+    var source = root.getAttribute('data-service-data');
+    var currentId = root.getAttribute('data-service-id');
+    var category = root.getAttribute('data-service-category');
+    var base = root.getAttribute('data-base-path');
+    if (!container || !source || !currentId) return;
+    fetch(source, { credentials: 'omit', cache: 'no-store' }).then(function (response) {
+      if (!response.ok) throw new Error('No se pudo cargar el catálogo local.');
+      return response.json();
+    }).then(function (records) {
+      if (!validServices(records)) throw new Error('El registro local de servicios no cumple su esquema aprobado.');
+      var candidates = records.filter(function (record) {
+        return record.detailStatus === 'ready' && record.id !== currentId;
+      }).sort(function (left, right) {
+        var categoryOrder = Number(right.category === category) - Number(left.category === category);
+        return categoryOrder || normalize(left.name).localeCompare(normalize(right.name), 'es');
+      }).slice(0, 3);
+      var seen = new Set();
+      candidates.forEach(function (record) {
+        if (seen.has(record.id)) return;
+        seen.add(record.id);
+        container.append(makeServiceCard(record, base));
+      });
+    }).catch(function () {
+      container.closest('.lc-service-related').hidden = true;
+    });
+  }
+
   var core = Object.freeze({ normalize: normalize, sortRecords: sortRecords, matches: matches, validServices: validServices, validProducts: validProducts });
   global.LightColorCatalog = core;
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-catalog-type="services"]').forEach(initServiceCatalog);
     document.querySelectorAll('[data-catalog-type="products"]').forEach(initProductCatalog);
-    document.querySelectorAll('[data-service-detail]').forEach(initServiceGallery);
+    document.querySelectorAll('[data-service-detail]').forEach(function (detail) {
+      initServiceGallery(detail);
+      initRelatedServices(detail);
+    });
     document.querySelectorAll('[data-product-detail]').forEach(initServiceGallery);
   });
 }(window));

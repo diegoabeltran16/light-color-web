@@ -86,24 +86,49 @@ ABOUT_PREVIEW_ADDITIONS = {
 }
 CONNECTED_PREVIEW_ALLOWLIST = HOME_PREVIEW_ALLOWLIST | ABOUT_PREVIEW_ADDITIONS
 SERVICE_DETAIL_IDS = {
-    "corte-de-cabello": "servicios/corte-de-cabello/index.html",
-    "coloracion-con-tinte": "servicios/coloracion-con-tinte/index.html",
-    "henna-capilar": "servicios/henna-capilar/index.html",
+    service_id: f"servicios/{service_id}/index.html"
+    for service_id in (
+        "corte-de-cabello", "coloracion-con-tinte", "henna-capilar",
+        "mechas-iluminaciones-balayage", "cepillado-blower", "lavado-de-cabello",
+        "tratamientos-capilares", "peinados", "arreglo-de-barba", "depilacion-de-cejas",
+        "coloracion-cejas", "depilacion-de-bigote", "depilacion-facial", "maquillaje", "pestanas-pelo-a-pelo",
+        "cuidado-de-manos-y-pies", "manicure", "pedicure", "unas-acrilicas", "unas-polygel",
+        "retiro-esmalte-semipermanente", "depilacion-de-axilas", "depilacion-de-bikini", "depilacion-de-piernas",
+    )
 }
-SERVICE_ASSET_FILES = {
-    "assets/services/portada_servicios.png",
-    "assets/services/corte-de-cabello/portada_catalogo.png",
-    *(f"assets/services/corte-de-cabello/{number}.png" for number in range(1, 7)),
-    "assets/services/coloracion-con-tinte/portada_catalogo.png",
-    *(f"assets/services/coloracion-con-tinte/{number}.png" for number in range(1, 5)),
-    "assets/services/henna-capilar/portada_catalogo.png",
-    *(f"assets/services/henna-capilar/{number}.png" for number in range(1, 5)),
+SERVICE_MEDIA_FOLDERS = {
+    "corte-de-cabello": ("corte-de-cabello", 6),
+    "coloracion-con-tinte": ("coloracion-con-tinte", 4),
+    "henna-capilar": ("henna-capilar", 4),
+    "mechas-iluminaciones-balayage": ("mechas-iluminaciones-balayage", 3),
+    "cepillado-blower": ("cepillado-blower", 5),
+    "lavado-de-cabello": ("lavado-de-cabello", 4),
+    "tratamientos-capilares": ("tratamientos-capilares", 4),
+    "peinados": ("peinados", 5),
+    "arreglo-de-barba": ("arreglo-de-barba", 3),
+    "depilacion-de-cejas": ("depilacion-de-cejas", 2),
+    "coloracion-cejas": ("coloracion-cejas", 2),
+    "depilacion-de-bigote": ("depilacion-de-bigote", 2),
+    "depilacion-facial": ("depilacion-facial", 2),
+    "maquillaje": ("maquillaje", 5),
+    "pestanas-pelo-a-pelo": ("pestañas-pelo-a-pelo", 3),
+    "cuidado-de-manos-y-pies": ("cuidado-de-manos-y-pies", 6),
+    "manicure": ("manicure", 5),
+    "pedicure": ("pedicure", 2),
+    "unas-acrilicas": ("uñas-acrilicas", 3),
+    "unas-polygel": ("uñas-polygel", 2),
+    "retiro-esmalte-semipermanente": ("retiro-de-esmalete-semipermanente", 1),
+    "depilacion-de-axilas": ("depilacion-de-axilas", 2),
+    "depilacion-de-bikini": ("depilacion-de-bikini", 1),
+    "depilacion-de-piernas": ("depilacion-de-piernas", 1),
 }
+SERVICE_ASSET_FILES = {"assets/services/portada_servicios.png"}
+for _folder, _gallery_count in SERVICE_MEDIA_FOLDERS.values():
+    SERVICE_ASSET_FILES.add(f"assets/services/{_folder}/portada_catalogo.png")
+    SERVICE_ASSET_FILES.update(f"assets/services/{_folder}/{number}.png" for number in range(1, _gallery_count + 1))
 SERVICES_PREVIEW_ADDITIONS = {
     ("pages/services.html", "servicios/index.html", "html"),
-    ("templates/service-detail.html", SERVICE_DETAIL_IDS["corte-de-cabello"], "html"),
-    ("templates/service-detail.html", SERVICE_DETAIL_IDS["coloracion-con-tinte"], "html"),
-    ("templates/service-detail.html", SERVICE_DETAIL_IDS["henna-capilar"], "html"),
+    *(("templates/service-detail.html", output, "html") for output in SERVICE_DETAIL_IDS.values()),
     ("catalog-data/services.json", "assets/services/services.json", "asset"),
     ("styles/services.css", "assets/services.css", "css"),
     ("scripts/catalog.js", "assets/catalog.js", "js"),
@@ -322,7 +347,7 @@ def validate_connected_preview_entries(entries: list[dict[str, str]], components
             raise BuildError("vista previa conjunta requiere Inicio, Nosotros y Servicios con cabecera global")
     detail_records = {entry.get("record"): entry["output"] for entry in entries if "record" in entry}
     if detail_records != SERVICE_DETAIL_IDS:
-        raise BuildError("vista previa conjunta requiere exactamente las tres fichas aprobadas")
+        raise BuildError("vista previa conjunta requiere exactamente las fichas aprobadas")
     if routes.get("productos/index.html", {}).get("active") != "productos" or routes["productos/index.html"].get("variant") != "standard":
         raise BuildError("vista previa conjunta requiere Productos con cabecera global")
 
@@ -561,7 +586,7 @@ def validate_service_registry(src_root: Path, entries: list[dict[str, str]]) -> 
         cover = item.get("cover")
         gallery = item["gallery"]
         for asset in ([cover] if cover is not None else []) + gallery:
-            if not isinstance(asset, str) or not re.fullmatch(r"assets/services/[a-z0-9-]+/[a-z0-9_-]+\.png", asset) or ".." in asset:
+            if not isinstance(asset, str) or not re.fullmatch(r"assets/services/[a-z0-9áéíóúñ-]+/[a-z0-9_-]+\.png", asset) or ".." in asset:
                 raise BuildError(f"recurso no autorizado para {service_id}: {asset!r}")
             if asset not in declared_assets:
                 raise BuildError(f"recurso de Servicios fuera de la allowlist: {asset}")
@@ -575,6 +600,11 @@ def validate_service_registry(src_root: Path, entries: list[dict[str, str]]) -> 
                 raise BuildError(f"falta texto alternativo para {service_id}")
             if not isinstance(item.get("whatsappMessage"), str) or not item["whatsappMessage"].strip():
                 raise BuildError(f"falta mensaje aprobado para {service_id}")
+            expected_folder, expected_count = SERVICE_MEDIA_FOLDERS[service_id]
+            expected_cover = f"assets/services/{expected_folder}/portada_catalogo.png"
+            expected_gallery = [f"assets/services/{expected_folder}/{number}.png" for number in range(1, expected_count + 1)]
+            if cover != expected_cover or gallery != expected_gallery or len(set(gallery)) != len(gallery) or cover in gallery:
+                raise BuildError(f"inventario gráfico no canónico para {service_id}")
             ready[service_id] = item
         elif status == "pending":
             if item.get("detailPath") is not None:
@@ -584,7 +614,7 @@ def validate_service_registry(src_root: Path, entries: list[dict[str, str]]) -> 
     if counts != {"Cabello": 8, "Rostro": 7, "Uñas": 6, "Piel": 3}:
         raise BuildError("los conteos de categorías de Servicios no coinciden con la taxonomía aprobada")
     if set(ready) != set(SERVICE_DETAIL_IDS):
-        raise BuildError("solo Corte, Coloración y Henna tienen ficha aprobada")
+        raise BuildError("las fichas preparadas no coinciden con el inventario aprobado")
     if declared_assets != SERVICE_ASSET_FILES:
         raise BuildError("la allowlist de recursos gráficos de Servicios no coincide con el inventario aprobado")
     if not any(entry["source"] == "catalog-data/services.json" and entry["output"] == "assets/services/services.json" and entry["kind"] == "asset" and entry["root"] == "src" for entry in entries):

@@ -138,12 +138,10 @@ class BuildTests(unittest.TestCase):
         source_page = (ROOT / "src" / "pages" / "services.html").read_text(encoding="utf-8")
 
         photo_record = next((record for record in records if record.get("cover")), None)
-        neutral_record = next((record for record in records if not record.get("cover")), None)
         self.assertIsNotNone(photo_record, "El catálogo canónico debe incluir tarjetas con fotografía.")
-        self.assertIsNotNone(neutral_record, "El catálogo canónico debe incluir tarjetas neutras.")
+        self.assertTrue(all(record.get("cover") for record in records), "Todos los servicios canónicos ya deben tener portada.")
 
-        service_catalog = script.split("function initServiceCatalog(root) {", 1)[1].split("function initServiceGallery(root) {", 1)[0]
-        card_builder = service_catalog.split("function makeCard(record) {", 1)[1].split("function render() {", 1)[0]
+        card_builder = script.split("function makeServiceCard(record, base) {", 1)[1].split("function initServiceCatalog(root) {", 1)[0]
         self.assertIn("var content = record.detailStatus === 'ready' ? document.createElement('a') : document.createElement('div')", card_builder)
         self.assertIn("content.className = 'lc-services__card-content';", card_builder)
         self.assertIn("media.className = 'lc-catalog__card-media lc-services__card-media';", card_builder)
@@ -189,6 +187,11 @@ class BuildTests(unittest.TestCase):
         self.assertIn(".lc-services__card-media img { height: auto; aspect-ratio: 1.35; }", mobile)
         self.assertNotIn(".lc-services__card-media img { height: 100%;", mobile)
         self.assertIn("aspect-ratio: 1.35", mobile)
+        self.assertIn('.lc-services__card[data-service-id="depilacion-de-bigote"] .lc-services__card-media img { object-position: center 32%; }', css)
+        self.assertIn(".lc-service-related .lc-services__grid { width: calc(min(1200px, 100vw - 40px) - 272px); margin-inline: auto; }", css)
+        tablet = css[css.index("@media (max-width: 900px)"):css.index("@media (max-width: 760px)")]
+        self.assertIn(".lc-service-related .lc-services__grid { width: calc(100vw - 270px); }", tablet)
+        self.assertIn(".lc-service-related .lc-services__grid { width: calc(100vw - 40px); }", mobile)
 
     def test_home_preview_preserves_required_section_structure(self):
         html = (ROOT / "src" / "pages" / "home.html").read_text(encoding="utf-8")
@@ -303,7 +306,8 @@ class BuildTests(unittest.TestCase):
         self.assertIn("carousel.scrollTo", js)
         social = footer.split('class="lc-site-footer__social"', 1)[1].split('class="lc-site-footer__hours"', 1)[0]
         self.assertNotIn("3125973539</a>", social)
-        self.assertIn("313 3226726", footer)
+        self.assertIn("312 597 3539", footer)
+        self.assertNotIn("313 3226726", footer)
         self.assertIn("phone=573125973539", html)
 
     def test_shared_header_uses_only_a_subtle_divider(self):
@@ -484,7 +488,8 @@ class BuildTests(unittest.TestCase):
                     self.assertIn("Lunes a sábado", footer_copy)
                     self.assertIn("Domingos y festivos", footer_copy)
                     self.assertIn("Cl. 57b #50-91, Bogotá", footer_copy)
-                    self.assertIn("313 3226726", footer_copy)
+                    self.assertIn("312 597 3539", footer_copy)
+                    self.assertNotIn("313 3226726", footer_copy)
                     self.assertEqual(footer_copy.count("© 2026 Light Color"), 1)
                 self.assertIn('font-family: "Sagona", Georgia, serif', shared_css)
                 self.assertNotIn("lc-site-header", css)
@@ -568,11 +573,14 @@ class BuildTests(unittest.TestCase):
         manifest = json.loads((ROOT / "src" / "site-manifest.json").read_text(encoding="utf-8"))
         entries = validate_manifest_data(manifest)
         registry = validate_service_registry(ROOT / "src", entries)
-        self.assertEqual(set(registry), {"corte-de-cabello", "coloracion-con-tinte", "henna-capilar"})
+        self.assertEqual(len(registry), 24)
+        self.assertNotIn("cejas-con-henna", registry)
+        self.assertIn("coloracion-cejas", registry)
+        self.assertIn("depilacion-de-axilas", registry)
         all_records = json.loads((ROOT / "src" / "catalog-data" / "services.json").read_text(encoding="utf-8"))
         ready = [record for record in all_records if record["detailStatus"] == "ready"]
         pending = [record for record in all_records if record["detailStatus"] == "pending"]
-        self.assertEqual((len(all_records), len(ready), len(pending)), (24, 3, 21))
+        self.assertEqual((len(all_records), len(ready), len(pending)), (24, 24, 0))
         self.assertTrue(all(record["detailPath"] is None for record in pending))
         for record_id, record in registry.items():
             self.assertEqual(record["detailPath"], f"servicios/{record_id}/")
@@ -645,11 +653,28 @@ class BuildTests(unittest.TestCase):
         self.assertIn("results.length + (results.length === 1 ? ' resultado' : ' resultados')", product_logic)
 
     def test_service_detail_manifest_record_cannot_escape_approved_routes(self):
-        for record, output in (("manicure", "servicios/manicure/index.html"), ("corte-de-cabello", "servicios/otro/index.html")):
+        for record, output in (("servicio-inexistente", "servicios/servicio-inexistente/index.html"), ("corte-de-cabello", "servicios/otro/index.html")):
             with self.subTest(record=record, output=output), self.assertRaises(BuildError):
                 validate_manifest_data({"schema_version": 1, "site": "light-color-web", "entries": [
                     {"source": "templates/service-detail.html", "output": output, "kind": "html", "root": "src", "active": "servicios", "record": record}
                 ]})
+
+    def test_service_editorial_sources_stay_private_and_related_cards_use_ready_records(self):
+        manifest = json.loads((ROOT / "src" / "site-manifest.json").read_text(encoding="utf-8"))
+        sources = {entry["source"] for entry in manifest["entries"]}
+        self.assertFalse(any(source.endswith("descripcion_servicios.txt") for source in sources))
+        script = (ROOT / "src" / "scripts" / "catalog.js").read_text(encoding="utf-8")
+        template = (ROOT / "src" / "templates" / "service-detail.html").read_text(encoding="utf-8")
+        self.assertIn("También te puede interesar", template)
+        self.assertIn("record.detailStatus === 'ready' && record.id !== currentId", script)
+        self.assertIn("right.category === category", script)
+        self.assertIn("seen.has(record.id)", script)
+        self.assertIn('class="lc-catalog__grid lc-services__grid" data-service-related', template)
+        self.assertEqual(script.count("makeServiceCard(record, base)"), 3)
+        self.assertIn("grid.append(makeServiceCard(record, base))", script)
+        self.assertIn("container.append(makeServiceCard(record, base))", script)
+        self.assertNotIn("lc-service-related__card", script)
+        self.assertNotIn("lc-service-related__card", (ROOT / "src" / "styles" / "services.css").read_text(encoding="utf-8"))
 
     def test_service_detail_renderer_escapes_editorial_text(self):
         import copy
@@ -676,6 +701,9 @@ class BuildTests(unittest.TestCase):
             self.assertTrue(ids)
             self.assertTrue(all(registry[item]["detailStatus"] == "ready" for item in ids))
             self.assertLessEqual(len(ids), 3)
+            same_category = [item for item in registry.values() if item["id"] != service_id and item["category"] == registry[service_id]["category"] and item["detailStatus"] == "ready"]
+            if same_category:
+                self.assertEqual(registry[ids[0]]["category"], registry[service_id]["category"])
 
         with tempfile.TemporaryDirectory() as temporary:
             for base in ("/", "/light-color-web/"):
@@ -685,15 +713,8 @@ class BuildTests(unittest.TestCase):
                     with self.subTest(base=base, service=service_id):
                         page = (output / "servicios" / service_id / "index.html").read_text(encoding="utf-8")
                         self.assertNotIn("{{DETAIL_", page)
-                        section = page.split('class="lc-service-detail__related"', 1)[1].split("</section>", 1)[0]
-                        self.assertIn("También te puede interesar", section)
-                        self.assertNotIn(f'href="{base}servicios/{service_id}/"', section)
-                        for other in registry:
-                            if other != service_id:
-                                self.assertIn(f'href="{base}servicios/{other}/"', section)
-                                self.assertIn(f'src="{base}{registry[other]["cover"]}"', section)
-                        self.assertIn(f'href="{base}servicios/"', section)
-                        self.assertNotIn("Información en preparación", section)
+                        self.assertIn('data-service-related', page)
+                        self.assertNotIn('class="lc-service-detail__related"', page)
 
     def test_related_services_section_is_omitted_when_nothing_to_suggest(self):
         manifest = json.loads((ROOT / "src" / "site-manifest.json").read_text(encoding="utf-8"))
