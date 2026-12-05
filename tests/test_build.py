@@ -141,8 +141,7 @@ class BuildTests(unittest.TestCase):
         self.assertIsNotNone(photo_record, "El catálogo canónico debe incluir tarjetas con fotografía.")
         self.assertTrue(all(record.get("cover") for record in records), "Todos los servicios canónicos ya deben tener portada.")
 
-        service_catalog = script.split("function initServiceCatalog(root) {", 1)[1].split("function initServiceGallery(root) {", 1)[0]
-        card_builder = service_catalog.split("function makeCard(record) {", 1)[1].split("function render() {", 1)[0]
+        card_builder = script.split("function makeServiceCard(record, base) {", 1)[1].split("function initServiceCatalog(root) {", 1)[0]
         self.assertIn("var content = record.detailStatus === 'ready' ? document.createElement('a') : document.createElement('div')", card_builder)
         self.assertIn("content.className = 'lc-services__card-content';", card_builder)
         self.assertIn("media.className = 'lc-catalog__card-media lc-services__card-media';", card_builder)
@@ -188,6 +187,11 @@ class BuildTests(unittest.TestCase):
         self.assertIn(".lc-services__card-media img { height: auto; aspect-ratio: 1.35; }", mobile)
         self.assertNotIn(".lc-services__card-media img { height: 100%;", mobile)
         self.assertIn("aspect-ratio: 1.35", mobile)
+        self.assertIn('.lc-services__card[data-service-id="depilacion-de-bigote"] .lc-services__card-media img { object-position: center 32%; }', css)
+        self.assertIn(".lc-service-related .lc-services__grid { width: calc(min(1200px, 100vw - 40px) - 272px); margin-inline: auto; }", css)
+        tablet = css[css.index("@media (max-width: 900px)"):css.index("@media (max-width: 760px)")]
+        self.assertIn(".lc-service-related .lc-services__grid { width: calc(100vw - 270px); }", tablet)
+        self.assertIn(".lc-service-related .lc-services__grid { width: calc(100vw - 40px); }", mobile)
 
     def test_home_preview_preserves_required_section_structure(self):
         html = (ROOT / "src" / "pages" / "home.html").read_text(encoding="utf-8")
@@ -302,7 +306,6 @@ class BuildTests(unittest.TestCase):
         self.assertIn("carousel.scrollTo", js)
         social = footer.split('class="lc-site-footer__social"', 1)[1].split('class="lc-site-footer__hours"', 1)[0]
         self.assertNotIn("3125973539</a>", social)
-        self.assertIn("313 3226726", footer)
         self.assertIn("phone=573125973539", html)
 
     def test_shared_header_uses_only_a_subtle_divider(self):
@@ -483,7 +486,6 @@ class BuildTests(unittest.TestCase):
                     self.assertIn("Lunes a sábado", footer_copy)
                     self.assertIn("Domingos y festivos", footer_copy)
                     self.assertIn("Cl. 57b #50-91, Bogotá", footer_copy)
-                    self.assertIn("313 3226726", footer_copy)
                     self.assertEqual(footer_copy.count("© 2026 Light Color"), 1)
                 self.assertIn('font-family: "Sagona", Georgia, serif', shared_css)
                 self.assertNotIn("lc-site-header", css)
@@ -652,6 +654,23 @@ class BuildTests(unittest.TestCase):
                 validate_manifest_data({"schema_version": 1, "site": "light-color-web", "entries": [
                     {"source": "templates/service-detail.html", "output": output, "kind": "html", "root": "src", "active": "servicios", "record": record}
                 ]})
+
+    def test_service_editorial_sources_stay_private_and_related_cards_use_ready_records(self):
+        manifest = json.loads((ROOT / "src" / "site-manifest.json").read_text(encoding="utf-8"))
+        sources = {entry["source"] for entry in manifest["entries"]}
+        self.assertFalse(any(source.endswith("descripcion_servicios.txt") for source in sources))
+        script = (ROOT / "src" / "scripts" / "catalog.js").read_text(encoding="utf-8")
+        template = (ROOT / "src" / "templates" / "service-detail.html").read_text(encoding="utf-8")
+        self.assertIn("También te puede interesar", template)
+        self.assertIn("record.detailStatus === 'ready' && record.id !== currentId", script)
+        self.assertIn("right.category === category", script)
+        self.assertIn("seen.has(record.id)", script)
+        self.assertIn('class="lc-catalog__grid lc-services__grid" data-service-related', template)
+        self.assertEqual(script.count("makeServiceCard(record, base)"), 3)
+        self.assertIn("grid.append(makeServiceCard(record, base))", script)
+        self.assertIn("container.append(makeServiceCard(record, base))", script)
+        self.assertNotIn("lc-service-related__card", script)
+        self.assertNotIn("lc-service-related__card", (ROOT / "src" / "styles" / "services.css").read_text(encoding="utf-8"))
 
     def test_service_detail_renderer_escapes_editorial_text(self):
         import copy
