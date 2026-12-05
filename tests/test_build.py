@@ -184,6 +184,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn("display: flex", body_rule)
         self.assertNotRegex(card_content_rule + media_rule + image_rule + body_rule, r"position:\s*absolute")
         mobile = css[css.index("@media (max-width: 640px)"):css.index("@media (prefers-reduced-motion")]
+        self.assertIn('.lc-services__card[data-service-id="depilacion-de-bigote"] .lc-services__card-media img { object-position: center 32%; }', css)
         self.assertIn(".lc-services__card-media img { height: auto; aspect-ratio: 1.35; }", mobile)
         self.assertNotIn(".lc-services__card-media img { height: 100%;", mobile)
         self.assertIn("aspect-ratio: 1.35", mobile)
