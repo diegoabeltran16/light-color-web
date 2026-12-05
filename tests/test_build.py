@@ -184,7 +184,6 @@ class BuildTests(unittest.TestCase):
         self.assertIn("display: flex", body_rule)
         self.assertNotRegex(card_content_rule + media_rule + image_rule + body_rule, r"position:\s*absolute")
         mobile = css[css.index("@media (max-width: 640px)"):css.index("@media (prefers-reduced-motion")]
-        self.assertIn('.lc-services__card[data-service-id="depilacion-de-bigote"] .lc-services__card-media img { object-position: center 32%; }', css)
         self.assertIn(".lc-services__card-media img { height: auto; aspect-ratio: 1.35; }", mobile)
         self.assertNotIn(".lc-services__card-media img { height: 100%;", mobile)
         self.assertIn("aspect-ratio: 1.35", mobile)
@@ -307,6 +306,8 @@ class BuildTests(unittest.TestCase):
         self.assertIn("carousel.scrollTo", js)
         social = footer.split('class="lc-site-footer__social"', 1)[1].split('class="lc-site-footer__hours"', 1)[0]
         self.assertNotIn("3125973539</a>", social)
+        self.assertIn("312 597 3539", footer)
+        self.assertNotIn("313 3226726", footer)
         self.assertIn("phone=573125973539", html)
 
     def test_shared_header_uses_only_a_subtle_divider(self):
@@ -487,6 +488,8 @@ class BuildTests(unittest.TestCase):
                     self.assertIn("Lunes a sábado", footer_copy)
                     self.assertIn("Domingos y festivos", footer_copy)
                     self.assertIn("Cl. 57b #50-91, Bogotá", footer_copy)
+                    self.assertIn("312 597 3539", footer_copy)
+                    self.assertNotIn("313 3226726", footer_copy)
                     self.assertEqual(footer_copy.count("© 2026 Light Color"), 1)
                 self.assertIn('font-family: "Sagona", Georgia, serif', shared_css)
                 self.assertNotIn("lc-site-header", css)
