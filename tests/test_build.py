@@ -138,9 +138,8 @@ class BuildTests(unittest.TestCase):
         source_page = (ROOT / "src" / "pages" / "services.html").read_text(encoding="utf-8")
 
         photo_record = next((record for record in records if record.get("cover")), None)
-        neutral_record = next((record for record in records if not record.get("cover")), None)
         self.assertIsNotNone(photo_record, "El catálogo canónico debe incluir tarjetas con fotografía.")
-        self.assertIsNotNone(neutral_record, "El catálogo canónico debe incluir tarjetas neutras.")
+        self.assertTrue(all(record.get("cover") for record in records), "Todos los servicios canónicos ya deben tener portada.")
 
         service_catalog = script.split("function initServiceCatalog(root) {", 1)[1].split("function initServiceGallery(root) {", 1)[0]
         card_builder = service_catalog.split("function makeCard(record) {", 1)[1].split("function render() {", 1)[0]
@@ -568,11 +567,14 @@ class BuildTests(unittest.TestCase):
         manifest = json.loads((ROOT / "src" / "site-manifest.json").read_text(encoding="utf-8"))
         entries = validate_manifest_data(manifest)
         registry = validate_service_registry(ROOT / "src", entries)
-        self.assertEqual(set(registry), {"corte-de-cabello", "coloracion-con-tinte", "henna-capilar"})
+        self.assertEqual(len(registry), 24)
+        self.assertNotIn("cejas-con-henna", registry)
+        self.assertIn("coloracion-cejas", registry)
+        self.assertIn("depilacion-de-axilas", registry)
         all_records = json.loads((ROOT / "src" / "catalog-data" / "services.json").read_text(encoding="utf-8"))
         ready = [record for record in all_records if record["detailStatus"] == "ready"]
         pending = [record for record in all_records if record["detailStatus"] == "pending"]
-        self.assertEqual((len(all_records), len(ready), len(pending)), (24, 3, 21))
+        self.assertEqual((len(all_records), len(ready), len(pending)), (24, 24, 0))
         self.assertTrue(all(record["detailPath"] is None for record in pending))
         for record_id, record in registry.items():
             self.assertEqual(record["detailPath"], f"servicios/{record_id}/")
@@ -645,7 +647,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn("results.length + (results.length === 1 ? ' resultado' : ' resultados')", product_logic)
 
     def test_service_detail_manifest_record_cannot_escape_approved_routes(self):
-        for record, output in (("manicure", "servicios/manicure/index.html"), ("corte-de-cabello", "servicios/otro/index.html")):
+        for record, output in (("servicio-inexistente", "servicios/servicio-inexistente/index.html"), ("corte-de-cabello", "servicios/otro/index.html")):
             with self.subTest(record=record, output=output), self.assertRaises(BuildError):
                 validate_manifest_data({"schema_version": 1, "site": "light-color-web", "entries": [
                     {"source": "templates/service-detail.html", "output": output, "kind": "html", "root": "src", "active": "servicios", "record": record}

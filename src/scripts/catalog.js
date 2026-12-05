@@ -3,7 +3,13 @@
 
   var CATEGORIES = Object.freeze(['Cabello', 'Rostro', 'Uñas', 'Piel']);
   var CATEGORY_COUNTS = Object.freeze({ Cabello: 8, Rostro: 7, Uñas: 6, Piel: 3 });
-  var DETAIL_IDS = Object.freeze(['corte-de-cabello', 'coloracion-con-tinte', 'henna-capilar']);
+  var DETAIL_IDS = Object.freeze([
+    'corte-de-cabello', 'coloracion-con-tinte', 'henna-capilar', 'mechas-iluminaciones-balayage',
+    'cepillado-blower', 'lavado-de-cabello', 'tratamientos-capilares', 'peinados', 'arreglo-de-barba',
+    'depilacion-de-cejas', 'coloracion-cejas', 'depilacion-de-bigote', 'depilacion-facial', 'maquillaje', 'pestanas-pelo-a-pelo',
+    'cuidado-de-manos-y-pies', 'manicure', 'pedicure', 'unas-acrilicas', 'unas-polygel',
+    'retiro-esmalte-semipermanente', 'depilacion-de-axilas', 'depilacion-de-bikini', 'depilacion-de-piernas'
+  ]);
 
   function normalize(value) {
     return String(value == null ? '' : value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
@@ -17,7 +23,7 @@
   }
 
   function isSafeAsset(path) {
-    return typeof path === 'string' && /^assets\/services\/[a-z0-9-]+\/[a-z0-9_-]+\.png$/.test(path) && !path.includes('..');
+    return typeof path === 'string' && /^assets\/services\/[a-z0-9áéíóúñ-]+\/[a-z0-9_-]+\.png$/.test(path) && !path.includes('..');
   }
 
   function validServices(records) {
